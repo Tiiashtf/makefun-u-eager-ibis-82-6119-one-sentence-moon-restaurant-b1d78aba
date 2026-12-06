@@ -24,8 +24,12 @@ MIN_CHARS = 1
 MAX_CHARS = 240
 
 
-def output_dir():
-    """Where entry.txt goes: the harness sets MAKEFUN_OUTPUT_DIR, else /output."""
+def output_dir(argv):
+    """Where entry.txt goes: an argv path first, then MAKEFUN_OUTPUT_DIR,
+    else /output. An argv path lets a harness point the program at its
+    output directory without setting an environment variable."""
+    if len(argv) > 1:
+        return argv[1]
     return os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 
@@ -65,8 +69,8 @@ def check_gate(text):
         raise SystemExit("gate: entry is only whitespace")
 
 
-def main():
-    out = output_dir()
+def main(argv):
+    out = output_dir(argv)
     os.makedirs(out, exist_ok=True)
     clear_contents(out)
 
@@ -87,4 +91,4 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv))
